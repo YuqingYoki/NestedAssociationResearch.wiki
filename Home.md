@@ -12,10 +12,6 @@ In OrderItem.cfc, the property is like this:
 ```
 property name="order" hb_populateEnabled="false" cfc="Order" fieldtype="many-to-one" fkcolumn="orderID" hb_cascadeCalculate="true" fetch="join";
 ```
-In AccountContentAccess.cfc , the property orderItem is like this
-```
-property name="orderItem" cfc="OrderItem" fieldtype="many-to-one" fkcolumn="orderItemID" fetch="join";
-```
 
 
 ##Appendix: In these circumstances, nested structure works well
