@@ -6,9 +6,13 @@ This research is to find why the system does this.
 
 ##Probably:
 #### 1. fetch="join";      
-> 6/14 mocking data in AccountTest.cfc to test the function getAccountContentAccessesSmartListTest()
+> 6/14 mocking data in AccountTest.cfc in the function getAccountContentAccessesSmartListTest(). The OrderItem entity and Order entity got the problem. 
 
-In AccountContentAccess.cfc 
+In OrderItem.cfc, the property is like this:
+```
+property name="order" hb_populateEnabled="false" cfc="Order" fieldtype="many-to-one" fkcolumn="orderID" hb_cascadeCalculate="true" fetch="join";
+```
+In AccountContentAccess.cfc , the property orderItem is like this
 ```
 property name="orderItem" cfc="OrderItem" fieldtype="many-to-one" fkcolumn="orderItemID" fetch="join";
 ```
