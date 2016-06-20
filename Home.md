@@ -25,6 +25,14 @@ AccountAuthentication.cfc defines the property integration like this:
 property name="integration" cfc="Integration" fieldtype="many-to-one" fkcolumn="integrationID" hb_optionsNullRBKey="define.select";
 ```
 From Integration side, no association with AccountAuthentication defined
+
+#### 3. Product.cfc & Sku.cfc
+Cannot create defaultSku inside product
+```
+property name="defaultSku" cfc="Sku" fieldtype="many-to-one" fkcolumn="defaultSkuID" cascade="delete" fetch="join";
+```
+
+
 ##Appendix: In these circumstances, nested structure works well
 * AccountContentAccess.cfc when mocking data
 ```
