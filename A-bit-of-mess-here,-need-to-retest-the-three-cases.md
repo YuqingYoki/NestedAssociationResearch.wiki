@@ -34,7 +34,7 @@ property name="defaultSku" cfc="Sku" fieldtype="many-to-one" fkcolumn="defaultSk
 
 ##Association created from one side
 ####1. OrderItem.cfc & Order.cfc
-Link ORDER in ORDERITEM entity side does not work, the difference shows:
+Link ORDER in ORDERITEM entity side does not work (hb_populateEnabled) the difference shows:
 ```
 //in OrderItem.cfc
 property name="order" hb_populateEnabled="false" cfc="Order" fieldtype="many-to-one" fkcolumn="orderID" hb_cascadeCalculate="true" fetch="join";
