@@ -42,16 +42,3 @@ property name="order" hb_populateEnabled="false" cfc="Order" fieldtype="many-to-
 //in Order.cfc
 property name="orderItems" hb_populateEnabled="public" singularname="orderItem" cfc="OrderItem" fieldtype="one-to-many" fkcolumn="orderID" cascade="all-delete-orphan" inverse="true";
 ```
-##Appendix: In these circumstances, nested structure works well
-#### AccountContentAccess.cfc when mocking data
-```
-property name="accessContents" singularname="accessContent" cfc="Content" type="array" fieldtype="many-to-many" linktable="SwAccountContentAccessContent" fkcolumn="accountContentAccessID" inversejoincolumn="contentID"; // USE: contents
-```
-
-#### Sku can be created in OrderItem entity in nest way
-```
-//in OrderItem.cfc, the property is defined as
-property name="sku" hb_populateEnabled="public" cfc="Sku" fieldtype="many-to-one" fkcolumn="skuID" hb_cascadeCalculate="true" fetch="join";
-// in Sku.cfc, the property is defined as
-property name="orderItems" singularname="orderItem" fieldtype="one-to-many" fkcolumn="skuID" cfc="OrderItem" inverse="true" lazy="extra";
-```
