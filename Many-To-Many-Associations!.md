@@ -13,7 +13,7 @@ But, there is bi-directory helper methods addSku() function from Option.cfc side
 		arguments.sku.removeOption( this );
 	}
 ```
-However, no addOptions() function from SKU.cfc side. So Ryan helped me write it on 6/28
+However, no addOptions() function from SKU.cfc side. The function purpose should be as follows that Ryan helped me write it on 6/28. The reason we don't add it in actual file is this many-to-many associates too many Options and Skus, which will be big quantity returns in real data. So, we add these codes in the test function, which very few data related, which is fine.
 ```
        // Options (many-to-many - owner)
 	public void function addOption(required any option) {
