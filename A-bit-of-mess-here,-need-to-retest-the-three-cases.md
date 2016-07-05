@@ -27,10 +27,12 @@ property name="integration" cfc="Integration" fieldtype="many-to-one" fkcolumn="
 From Integration side, no association with AccountAuthentication defined
 
 #### 3. Product.cfc & Sku.cfc
-Cannot create defaultSku inside product
+Cannot associate defaultSku inside the product
 ```
 property name="defaultSku" cfc="Sku" fieldtype="many-to-one" fkcolumn="defaultSkuID" cascade="delete" fetch="join";
 ```
+The only way is to link PRODUCT inside defaultSku(SKU)
+e.g. getOptionsByOptionGroupTest() in ProductTest.cfc
 
 ##Association created from one side
 ####1. OrderItem.cfc & Order.cfc
