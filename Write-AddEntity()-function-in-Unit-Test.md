@@ -37,3 +37,15 @@ However, no addOptions() function from SKU.cfc side. The function purpose should
 
 ```
 Now the problem solved. getOptionGroupsTest() does his work happily.
+
+
+
+## SKU.cfc & STOCK.cfc
+Sames things here
+
+```
+//in Sku.cfc
+property name="stocks" singularname="stock" fieldtype="one-to-many" fkcolumn="skuID" cfc="Stock" inverse="true" hb_cascadeCalculate="true" cascade="all-delete-orphan";
+//in Stock.cfc
+property name="sku" fieldtype="many-to-one" fkcolumn="skuID" cfc="Sku" hb_cascadeCalculate="true";
+```
