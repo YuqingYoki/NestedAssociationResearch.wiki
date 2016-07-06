@@ -1,6 +1,6 @@
 ## Option.cfc & Sku.cfc
 
-####Problem: No matter we create associations from which side, someOption.getSkus() returns empty. Didn't write in! But someSku.getOptions() works well.
+####Problem: No matter from which side we create associations , someOption.getSkus() returns empty. Didn't write in! But someSku.getOptions() works well.
 
 They are many-to-many from both sides.
 
