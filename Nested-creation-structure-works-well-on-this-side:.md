@@ -35,3 +35,12 @@ property name="product" cfc="Product" fieldtype="many-to-one" fkcolumn="productI
 //in sku.cfc, the options property is defined as (Many-to-many):
 property name="options" singularname="option" cfc="Option" fieldtype="many-to-many" linktable="SwSkuOption" fkcolumn="skuID" inversejoincolumn="optionID";
 ```
+
+## SKu associated from EventRegistation side
+Only works on EventRegistration side nested.
+```
+//In sku.cfc
+property name="eventRegistrations" singularname="eventRegistration" fieldtype="one-to-many" fkcolumn="skuID" cfc="EventRegistration" inverse="true" cascade="all-delete-orphan" lazy="extra";
+//in EventRegistration.cfc
+property name="sku" cfc="Sku" fieldtype="many-to-one" fkcolumn="skuID";
+```
