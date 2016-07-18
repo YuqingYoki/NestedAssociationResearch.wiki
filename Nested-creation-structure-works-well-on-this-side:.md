@@ -44,3 +44,11 @@ property name="eventRegistrations" singularname="eventRegistration" fieldtype="o
 //in EventRegistration.cfc
 property name="sku" cfc="Sku" fieldtype="many-to-one" fkcolumn="skuID";
 ```
+
+## Brand.cfc associated from Product.cfc works well, but the opposite does not work
+```
+//In Product.cfc
+property name="brand" cfc="Brand" fieldtype="many-to-one" fkcolumn="brandID" hb_optionsNullRBKey="define.none" fetch="join";
+//In Brand.cfc
+property name="products" singularname="product" cfc="Product" type="array" fieldtype="one-to-many" fkcolumn="brandID" inverse="true";
+```
